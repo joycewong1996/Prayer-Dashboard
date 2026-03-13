@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>守望禱告</title>
+
+<style>
+
+body{
+font-family:sans-serif;
+background:#f5f5f5;
+padding:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+}
+
+.bar{
+height:20px;
+background:#ddd;
+border-radius:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#ff7b7b,#ffd56b,#6be3ff,#6bff95);
+width:50%;
+animation:flow 3s infinite linear;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+font-size:16px;
+}
+
+@keyframes flow{
+0%{background-position:0%}
+100%{background-position:200%}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🙏 福音守望禱告</h1>
+
+<div id="dashboard"></div>
+
+<script>
+
+const api="PASTE_API_URL";
+
+const fellowships=[
+"弟兄團契",
+"大青團契",
+"學青團契",
+"小青團契 - 妤安組",
+"小青團契 - 小茜組",
+"小青團契 - 佳琪組",
+"小青團契 - 敏柔組",
+"大專生",
+"婦女團契 - 薪火",
+"婦女團契 - 沐恩",
+"婦女團契 - 以馬內利"
+];
+
+async function load(){
+
+const res=await fetch(api);
+const data=await res.json();
+
+const dash=document.getElementById("dashboard");
+dash.innerHTML="";
+
+fellowships.forEach(f=>{
+  
+const today=data[f]?.today||0;
+
+const card=document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+
+<h3>${f}</h3>
+
+<div class="bar">
+<div class="fill" style="width:${Math.min(today*20,100)}%"></div>
+</div>
+
+<p>🔥 今日禱告人數：${today}</p>
+
+<button onclick="pray('${f}')">我已禱告 🙏</button>
+
+`;
+
+dash.appendChild(card);
+
+})
+
+}
+
+function pray(fellowship){
+
+const name=prompt("請輸入姓名");
+
+fetch("GOOGLE_FORM_URL",{
+method:"POST",
+mode:"no-cors",
+body:new URLSearchParams({
+"name":name,
+"fellowship":fellowship
+})
+})
+
+alert("你的守望禱告神已垂聽，我們一起加油繼續禱告邀請！");
+
+}
+
+load();
+
+</script>
+
+</body>
+</html>
